@@ -23,10 +23,10 @@ The business owns operational state. REST and MCP expose the same domain service
 5. Run `python3 scripts/validate.py`. This checks package structure, local links and machine-readable fixtures; it does not certify production behavior.
 
 ### Installation
-The skills follow the open [Agent Skills format](https://agentskills.io/specification). After publishing this repository, use the actual owner/repository in the following command:
+The skills follow the open [Agent Skills format](https://agentskills.io/specification). Install the meta-skill:
 
 ```sh
-npx skills add <owner>/anbos --skill anbos-architect
+npx skills add tuninhoXP/anbos --skill anbos-architect
 ```
 
 The meta-skill references sibling skills. Install the selected subskills as needed or install the whole `skills/` collection into your agent's skill directory. For a reliable local checkout, clone the repository and keep the directory tree intact; do not assume a single-skill installer copies sibling files. If the runtime cannot resolve siblings, locate the installed skill by name or request it explicitly. The [skill catalog](skills/README.md) is the routing map.
