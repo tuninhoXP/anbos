@@ -1,13 +1,13 @@
 ![ANBOS — Agent-Native Business Operating System](assets/banner.svg)
 
 # ANBOS
-**Build organizations that learn.**
+**Build organizations that learn.** A meta-skill for systems of the future: businesses that run 100% digital and agent-native.
 
 ANBOS is an open architectural methodology and modular meta-skill for business software where named AI agents and humans work together. The business application is their operational home: shared data, trusted capabilities, organizational context, communication, durable work and controlled learning. ANBOS is not an ERP, a model, an agent runtime or a claim of autonomous general intelligence.
 
 > Maximize intelligence. Minimize hardcoded orchestration. Preserve deterministic guarantees.
 
-**Status:** v0.2.0, public design draft. Contracts and examples are reference designs, not a production runtime or certified integrations. Feedback and reproducible experiments are welcome.
+**Status:** v0.3.0, public design draft. Contracts and examples are reference designs, not a production runtime or certified integrations. Feedback and reproducible experiments are welcome.
 
 ## Architecture
 ![Architecture: humans and AI agents share business services; memory and learning sit behind governed capabilities](assets/architecture.svg)
@@ -44,7 +44,7 @@ A missing competency triggers automatic discovery, not blind installation. A lea
 ANBOS is developed as a Design Science Research artifact. The [paper skeleton](paper/README.md) and the [research skill](skills/anbos-research/SKILL.md) describe the research question, baseline and evaluation protocol. Reproducible evidence reports are the most valuable contribution. Cite with [CITATION.cff](CITATION.cff).
 
 ## Resumo em português
-ANBOS é uma metodologia aberta para software de negócio onde agentes de IA nomeados e humanos trabalham juntos sobre os mesmos serviços de domínio. O LLM raciocina; serviços determinísticos garantem autorização, integridade e efeitos irreversíveis. Comece pela meta-skill [anbos-architect](skills/anbos-architect/SKILL.md).
+ANBOS é uma metodologia aberta para "sistemas do futuro": empresas com operação 100% digital, automatizada e agent-native. Serve para software de negócio onde agentes de IA nomeados e humanos trabalham juntos sobre os mesmos serviços de domínio. O LLM raciocina; serviços determinísticos garantem autorização, integridade e efeitos irreversíveis. Comece pela meta-skill [anbos-architect](skills/anbos-architect/SKILL.md).
 
 ## Documents
 

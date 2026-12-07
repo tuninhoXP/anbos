@@ -1,22 +1,35 @@
 ---
 name: anbos-observability
-description: "Instrument business events, agent runs, audit and operational cost without exposing sensitive context."
+description: "Instrument business events, automations, agent runs, tool calls, costs, audit and SLAs with traces, metrics, logs and dashboards that never expose secrets or unnecessary personal data. Use when operating, debugging or supervising an agent-native, automated business."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 # anbos-observability
 
-## Entry conditions
-Instrument business events, agent runs, audit and operational cost without exposing sensitive context. Begin with repository rules, current scope and available evidence; never infer permission to deploy, send live messages or change production.
+When the operation runs itself, owners need a cockpit: what is happening, what is stuck, what it costs, and why an agent did what it did.
+
+## Use when
+- Running agents or automations in production; investigating incidents; controlling cost.
 
 ## Procedure
-Define correlation IDs across ingress, event, task, agent run, tool call and domain mutation. Measure success/failure, latency, queue age, retry rate, tokens/cost, human handoff, duplicate suppression and learning reuse. Keep audit append-oriented and distinguish telemetry from authoritative record. Redact message content, tokens, PII and prompt data by default; enforce tenant-specific access and retention. Configure alerts for stalled tasks, repeated failures, spend or unauthorized attempts. Provide a dashboard showing named agents, role, current work and health; distinguish offline, paused, waiting, running and stale heartbeat.
+1. **Correlation everywhere**: one correlation_id flows from inbound event → work item → agent run → tool calls → domain changes → outbound messages.
+2. **Traces** (OpenTelemetry): spans for runs, model calls (model, tokens, latency), tool calls (name, outcome, duration), automations steps, external providers.
+3. **Metrics**: business (orders, bookings, resolution rate, revenue touched by agents), operational (queue age, throughput, retries, DLQ size, SLA breaches), agent (escalation rate, approval rate, error codes, unauthorized-attempts), cost (tokens and money per task/agent/tenant).
+4. **Logs**: structured, redacted; record argument hashes not full content; personal data only where justified and access-controlled.
+5. **Audit vs telemetry**: audit is the legal record (append-only, long retention); telemetry is for operations (sampled, shorter retention).
+6. **Dashboards**: owner view (what the digital team did today, exceptions, money), operator view (queues, failures, providers), per-agent scorecard.
+7. **Alerts** with owners and runbooks: DLQ growth, stuck work, spike in denials, cost budget, provider outage, unusual message volume.
+8. **Run replay**: ability to inspect an agent run step by step (inputs refs, decisions, tool results) for debugging and review.
+9. **Cost controls**: budgets per agent/tenant with soft alert and hard stop.
 
-## Deliverables
-Telemetry schema; dashboard metrics; alert runbook; cost budget and retention plan.
+## Anti-patterns
+Logging full prompts with customer data; no link between a message and the run that sent it; alerts nobody owns; cost discovered on the invoice.
 
-## Verification and stop conditions
-Trace a synthetic task end-to-end; test redaction, outage, stalled lease, missing provider usage data and budget exhaustion without blocking core human operation. If authorization, credentials, data or execution tools are missing, report the blocker and provide a safe plan instead of claiming completion.
+## Checks
+Pick any outbound message and trace it back to trigger and authority; redaction test; alert fires in drill.
 
-## References and composition
-Use [ANBOS specification](../../SPECIFICATION.md) and [upstream references](../../REFERENCES.md) when the full repository is available. If installed individually, locate the named companion skills through the skill registry or request the repository; do not invent their contents. Coordinate via [anbos-architect](../anbos-architect/SKILL.md).
+## Outputs
+Telemetry schema; dashboards; alert rules and runbooks; cost model.
+
+## Composition
+Audit requirements from [anbos-governance](../anbos-governance/SKILL.md); events from [anbos-events](../anbos-events/SKILL.md); evaluation signals to [anbos-evaluation](../anbos-evaluation/SKILL.md).

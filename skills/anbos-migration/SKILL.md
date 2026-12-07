@@ -1,22 +1,37 @@
 ---
 name: anbos-migration
-description: "Audit an existing application and incrementally adopt ANBOS without unnecessary rewrites."
+description: "Audit an existing business (software, spreadsheets, WhatsApp, manual processes) and adopt ANBOS incrementally toward a fully digital, agent-native operation without risky rewrites. Use for modernization, ERP/CRM evolution, or taking a company from manual to automated."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 # anbos-migration
 
-## Entry conditions
-Audit an existing application and incrementally adopt ANBOS without unnecessary rewrites. Begin with repository rules, current scope and available evidence; never infer permission to deploy, send live messages or change production.
+Most future systems start as today's mess: a legacy app, spreadsheets, a WhatsApp number and people's memory. Migrate in slices that pay off immediately.
+
+## Use when
+- Starting with an existing company or codebase.
+- Planning the path from manual operation to 100% digital and agent-native.
 
 ## Procedure
-Read repository instructions, actual tree, ADRs, schema/migrations, auth, domain services, APIs, MCP, communications, tests and deployments. Record branch and immutable revision where available. Distinguish implemented, partial, absent and unverified; cite evidence. Do not inspect/export production data or credentials. Resolve conflicting documented decisions with owner. Preserve stack and domain invariants. Choose one vertical slice: read-only agent, event, verified contact, draft reply, human approval, audited send. Use existing modules before creating abstractions. Stage changes in small PRs, local tests, reversible migrations and rollout flags; production deployment requires authorization. Extract common modules only after repeated implementations.
+1. **Discover the operation**: interview owners, list processes end to end (lead → sale → delivery → billing → support), volumes, who does them, tools used, pain, errors, money at stake.
+2. **Audit the software**: stack, data model, tests, deployment, auth, APIs, integrations; mark findings verified/partial/unknown with file references. Run existing tests first.
+3. **Assess maturity** with B01–B12 and L0–L5 ([maturity](../../MATURITY.md)).
+4. **Prioritize** processes by value × volume × feasibility ÷ risk. Pick the first slice: frequent, rule-based, reversible, measurable (e.g. answering schedule questions, confirming bookings, chasing overdue invoices).
+5. **Strangler approach**: wrap legacy behind application services/APIs; move one capability at a time; keep legacy as source of truth until the new path is proven; never dual-write without reconciliation.
+6. **Digitize data**: import spreadsheets into the business core with validation, dedupe and owner sign-off; retire the sheet or make it read-only.
+7. **Automate then agentify**: deterministic automation first where rules are clear; agents where language, judgment or variability exist ([anbos-automation](../anbos-automation/SKILL.md)).
+8. **Run shadow mode**, measure, then raise autonomy.
+9. **Train people**: new roles (supervisor of agents, process owner), handoff habits, how to correct agents.
+10. **Roadmap** of slices with expected gains and rollback per slice.
 
-## Deliverables
-Evidence-based audit; maturity level; ordered PR plan; acceptance/rollback criteria.
+## Anti-patterns
+Big-bang rewrite; agents on top of a database with no services; migrating everything before delivering value; automating a broken process as is.
 
-## Verification and stop conditions
-Run baseline and changed tests where available; validate migration/rollback, tenant isolation, idempotency and human fallback; report blockers and unverified claims. If authorization, credentials, data or execution tools are missing, report the blocker and provide a safe plan instead of claiming completion.
+## Checks
+Each slice has baseline metric, success metric, rollback plan and owner; legacy and new data reconcile.
 
-## References and composition
-Use [ANBOS specification](../../SPECIFICATION.md) and [upstream references](../../REFERENCES.md) when the full repository is available. If installed individually, locate the named companion skills through the skill registry or request the repository; do not invent their contents. Coordinate via [anbos-architect](../anbos-architect/SKILL.md).
+## Outputs
+Process inventory; audit report; maturity assessment; prioritized slice roadmap; first slice design.
+
+## Composition
+Then [anbos-business-core](../anbos-business-core/SKILL.md), [anbos-automation](../anbos-automation/SKILL.md), [anbos-governance](../anbos-governance/SKILL.md).

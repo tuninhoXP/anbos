@@ -1,22 +1,35 @@
 ---
 name: anbos-runtime
-description: "Integrate OpenBot, Hermes or another replaceable runtime into the business system."
+description: "Select and integrate replaceable agent runtimes (OpenBot, Hermes, Claude Agent SDK, LangGraph or others) and models into the business system with isolated profiles, MCP access, event wake-up, budgets, restart safety and portability. Use when choosing, deploying or swapping agent runtimes or models."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 # anbos-runtime
 
-## Entry conditions
-Integrate OpenBot, Hermes or another replaceable runtime into the business system. Begin with repository rules, current scope and available evidence; never infer permission to deploy, send live messages or change production.
+Models and runtimes will change every few months. The business, its agents' identities and their memory must not.
+
+## Use when
+- Choosing where agents run, which model they use, or migrating between them.
 
 ## Procedure
-Read upstream pinned docs for actual installation, profile isolation, MCP transport and automation interface. Map stable agent principal to isolated runtime profile and scoped token. OpenBot may invoke separately installed Hermes; verify which home directory, memory, skills and approval settings are active. Never assume one shared HERMES_HOME provides isolation. Bootstrap read-only test; then trigger durable task through supported webhook or polling bridge; persist run ID and result independently. Test restart and memory continuity; retain business state in OS. Cap time, tool calls and token budget; revoke access and replace runtime without losing institutional state.
+1. **Requirements**: tool calling via MCP, durable sessions or resumable runs, per-agent isolation, event/webhook triggering, budgets, observability hooks, self-host vs managed, data residency, cost.
+2. **Adapter boundary**: business system ↔ runtime through MCP (tools), work items (tasks) and a run API; nothing runtime-specific inside the business core.
+3. **Profiles**: one isolated profile per agent per tenant (home, memory, skills, credentials); verify the runtime actually isolates them ([Hermes notes](../../runtimes/hermes.md), [OpenBot notes](../../runtimes/openbot.md)).
+4. **Model routing**: pick model per task by quality/cost/latency; small models for classification and routing, stronger ones for reasoning; record model version per run; fallback provider on outage.
+5. **Wake-up**: runtime leases work items from the event backbone; no long-lived free-running loops without a task.
+6. **Limits**: max steps, tokens, time and tool calls per run; cancellation honored.
+7. **Restart safety**: kill the runtime mid-run in tests; work resumes or is retried without duplicate effects.
+8. **Pin and upgrade**: pin runtime and model versions; upgrade behind the evaluation suite.
+9. **Portability**: export identity, approved memory and skills; import into another runtime; verify recall and behavior.
 
-## Deliverables
-Runtime adapter contract; deployment config plan; compatibility evidence; fallback and offboarding.
+## Anti-patterns
+Business logic inside agent framework code; one runtime profile for all agents; unpinned "latest" models in production; runtime holding the only copy of memory.
 
-## Verification and stop conditions
-Probe MCP initialize/list/call; trigger synthetic task, verify actual completion, kill runtime and recover; verify memory isolation and revocation; state untested version-specific behavior. If authorization, credentials, data or execution tools are missing, report the blocker and provide a safe plan instead of claiming completion.
+## Checks
+Compatibility experiment from runtime notes; restart and swap-model scenarios; cross-profile access denied.
 
-## References and composition
-Use [ANBOS specification](../../SPECIFICATION.md) and [upstream references](../../REFERENCES.md) when the full repository is available. If installed individually, locate the named companion skills through the skill registry or request the repository; do not invent their contents. Coordinate via [anbos-architect](../anbos-architect/SKILL.md).
+## Outputs
+Runtime decision record; adapter design; profile layout; model routing table; upgrade procedure.
+
+## Composition
+Homes in [anbos-agent-home](../anbos-agent-home/SKILL.md); tools in [anbos-mcp](../anbos-mcp/SKILL.md); triggers in [anbos-events](../anbos-events/SKILL.md).

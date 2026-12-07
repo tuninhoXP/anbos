@@ -1,10 +1,13 @@
 ---
 name: anbos-architect
-description: Meta-skill that designs, audits, migrates and evolves agent-native business operating systems where named AI colleagues and humans share governed business services, API and MCP capabilities, ICM context, durable events and work, omnichannel messaging, scoped memory, skill discovery and evidence-based learning. Use for organizational agent architecture, ERP/CRM modernization, agent workforce design, maturity assessment, or turning ANBOS work into research evidence. Routes to focused anbos-* subskills.
+description: Meta-skill for building "systems of the future": designs, audits, migrates and evolves agent-native business operating systems where named AI colleagues and humans share governed business services, API and MCP capabilities, ICM context, durable events and work, omnichannel messaging, scoped memory, skill discovery and evidence-based learning. Use for any new system or company that should run 100% digital and agent-native, process automation, organizational agent architecture, ERP/CRM modernization, agent workforce design, maturity assessment, or turning ANBOS work into research evidence. Routes to focused anbos-* subskills.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 # ANBOS Architect — meta-skill
+
+## Vision: systems of the future
+A future system is a business where every process is digital, every rule is code, every repetitive step is automated, agents handle language and judgment within policy, and humans own decisions, relationships and exceptions. It runs 24/7, learns every week, and stays auditable and safe. Drop this skill into any new project to design it that way from day one.
 
 ## Mission and invariants
 The business system is the agents' home, not their model. Humans and agents use the same domain services with different permissions. LLMs interpret, plan, discover, communicate and learn; deterministic services enforce authorization, data integrity and irreversible effects.
@@ -24,7 +27,7 @@ Use for: architecture of business software with AI agents; auditing an existing 
 Do not use for: a single prompt, a chatbot without business state, model training, or generic coding where no agent touches business operations. Say so and proceed without ANBOS.
 
 ## Procedure
-1. **Classify** the task: `audit` · `greenfield` · `vertical-slice` · `runtime` · `learning` · `incident` · `research`. State constraints and the current source of truth.
+1. **Classify** the task: `full-operation` · `automation` · `audit` · `greenfield` · `vertical-slice` · `runtime` · `learning` · `incident` · `research`. State constraints and the current source of truth.
 2. **Ground** in reality: read repository instructions, revision, code and tests. No production data or secrets. Mark each finding `verified`, `partial` or `unknown`.
 3. **Route**: load only the subskills the table below names for that class. Read each full SKILL.md; if installed alone, find it by exact name in the skill registry. A missing companion is a blocker for its details, never a licence to invent them.
 4. **Design one bounded vertical slice**: named principal, accountable human owner, autonomy level (A0–A4), risk class; then service → capability → event → work item → channel → context → memory → verification, only as needed.
@@ -33,6 +36,8 @@ Do not use for: a single prompt, a chatbot without business state, model trainin
 
 | Class | Load |
 |---|---|
+| full-operation | [migration](../anbos-migration/SKILL.md), [automation](../anbos-automation/SKILL.md), [business-core](../anbos-business-core/SKILL.md), [workforce](../anbos-workforce/SKILL.md), [governance](../anbos-governance/SKILL.md) |
+| automation | [automation](../anbos-automation/SKILL.md), [events](../anbos-events/SKILL.md), [collaboration](../anbos-collaboration/SKILL.md) |
 | audit / migrate | [migration](../anbos-migration/SKILL.md), [business-core](../anbos-business-core/SKILL.md), [governance](../anbos-governance/SKILL.md) |
 | capabilities | [api-first](../anbos-api-first/SKILL.md), [mcp](../anbos-mcp/SKILL.md) |
 | organization | [context](../anbos-context/SKILL.md), [workforce](../anbos-workforce/SKILL.md), [agent-home](../anbos-agent-home/SKILL.md) |
@@ -42,7 +47,20 @@ Do not use for: a single prompt, a chatbot without business state, model trainin
 | research | [research](../anbos-research/SKILL.md), [evaluation](../anbos-evaluation/SKILL.md) |
 | incident | [observability](../anbos-observability/SKILL.md), [governance](../anbos-governance/SKILL.md), [events](../anbos-events/SKILL.md) |
 
+## Roadmap to a 100% digital operation
+1. **Map** all processes and data (migration + automation inventory).
+2. **Core**: one source of truth, domain services, typed API (business-core, api-first).
+3. **Backbone**: events, work items, schedules (events).
+4. **Channels**: unified inbox owned by the business (communication).
+5. **Automate rules**: deterministic automations with exception paths (automation).
+6. **Hire agents**: named colleagues in shadow mode, then earned autonomy (workforce, mcp, governance, evaluation).
+7. **Cockpit**: owner dashboard, alerts, costs (observability).
+8. **Learn**: corrections and exceptions become rules, skills and tests (learning, memory).
+Each step ships a working slice; target metric is % of process steps running without manual work, with zero safety regressions.
+
 ## Quick decisions
+- Rule is explicit and input structured → deterministic automation, not an agent.
+- Input is language, documents or ambiguous → agent, validated by rules, human above risk threshold.
 - Agent needs data → bounded read capability, not database access.
 - Agent needs to change something → typed mutation with idempotency key, scope check and audit; approval if risk ≥ medium.
 - Something happened → event (outbox) wakes a worker; a task tracks responsibility.

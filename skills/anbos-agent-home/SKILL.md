@@ -1,22 +1,44 @@
 ---
 name: anbos-agent-home
-description: "Create an operational workspace for persistent agents. Use when provisioning context, folders, profiles or agent-specific environments."
+description: "Provision the persistent operational workspace of each agent: profile, context branch, inbox of work, scratch space, memory store, skills and runtime configuration, isolated per agent and tenant. Use when setting up or auditing where an agent lives and works."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 # anbos-agent-home
 
-## Entry conditions
-Create an operational workspace for persistent agents. Use when provisioning context, folders, profiles or agent-specific environments. Begin with repository rules, current scope and available evidence; never infer permission to deploy, send live messages or change production.
+An agent home is the desk, notebook and inbox of a digital colleague. It is derived from the business system, never a second database.
+
+## Use when
+- Provisioning a new agent or moving it to another runtime.
+- Agents leak files, memory or skills between each other or tenants.
 
 ## Procedure
-Load context and workforce skills. Create organization/CONTEXT.md, constitution, departments, workflows and workforce/<agent>/CONTEXT.md with pointers, not copied secrets. Bind manifest to authenticated principal and private runtime profile; context alone must not select tenant or credentials. Version shared procedures and keep writable private memory outside publicly committed files. Use separate tenant/agent storage boundaries, backup and restore, and explicit read/write policy. Provide a bootstrap walkthrough for new agents and a teardown procedure.
+1. **Layout** (one per agent per tenant):
+   ```
+   home/<tenant>/<agent>/
+     CONTEXT.md        # who I am, my role, links into org context
+     profile.json      # id, owner, scopes, autonomy, budgets (read-only to agent)
+     skills/           # approved, pinned skills only
+     memory/           # private memory candidates and approved notes
+     scratch/          # temporary files, auto-cleaned
+     runs/             # run logs, references to work items
+   ```
+2. **Read-only vs writable**: profile, constitution and approved skills are read-only to the agent; scratch and memory candidates writable; nothing executable becomes active without review.
+3. **Isolation**: separate OS user, container, or runtime profile per agent and tenant; no shared home directories; filesystem and network allowlists.
+4. **Secrets**: injected at runtime from a secret manager into the runtime, never written in the home or context.
+5. **Work inbox**: the home shows assigned work items by reference to the business system ([anbos-events](../anbos-events/SKILL.md)); the agent pulls, it does not store copies of records.
+6. **Bootstrap**: reproducible provisioning script or template; same result in dev, staging and production; version recorded.
+7. **Portability**: export identity, approved memory, skills and context references with provenance; import to a new runtime and verify recall.
+8. **Hygiene**: retention for scratch and runs; size limits; periodic scan for secrets and personal data.
 
-## Deliverables
-Workspace tree; agent manifests; context routes; profile binding and restore instructions.
+## Anti-patterns
+Shared Hermes/agent home for all agents; storing customer databases as files; agent able to edit its own profile or permissions; skills installed by the agent into its own active folder.
 
-## Verification and stop conditions
-Test clean startup, path traversal, cross-agent access, restart, recovery and context update without changing identity or scopes. If authorization, credentials, data or execution tools are missing, report the blocker and provide a safe plan instead of claiming completion.
+## Checks
+Agent cannot read another agent's home; cannot write profile; secret scan clean; export/import round-trip preserves approved memory.
 
-## References and composition
-Use [ANBOS specification](../../SPECIFICATION.md) and [upstream references](../../REFERENCES.md) when the full repository is available. If installed individually, locate the named companion skills through the skill registry or request the repository; do not invent their contents. Coordinate via [anbos-architect](../anbos-architect/SKILL.md).
+## Outputs
+Home layout; provisioning script; isolation design; export format.
+
+## Composition
+Runtime specifics in [anbos-runtime](../anbos-runtime/SKILL.md); memory rules in [anbos-memory](../anbos-memory/SKILL.md); skills from [anbos-skill-discovery](../anbos-skill-discovery/SKILL.md).

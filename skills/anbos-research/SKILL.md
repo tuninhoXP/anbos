@@ -2,7 +2,7 @@
 name: anbos-research
 description: "Turn ANBOS work into scientific evidence with Design Science Research: research questions, baselines, experiments, threats to validity and paper drafts. Use when writing a thesis, TCC, paper or preprint about agent-native systems."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 # anbos-research
 

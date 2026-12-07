@@ -1,22 +1,45 @@
 ---
 name: anbos-memory
-description: "Implement scoped, durable and correct agent memory inspired by Hermes Agent. Use for memory, recall, retention or portability."
+description: "Implement scoped, durable, correctable agent memory (working, episodic, semantic, procedural) where business records stay authoritative, with provenance, expiry, contradiction handling and deletion. Use for memory, recall, retention, personalization or portability of agents."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 # anbos-memory
 
-## Entry conditions
-Implement scoped, durable and correct agent memory inspired by Hermes Agent. Use for memory, recall, retention or portability. Begin with repository rules, current scope and available evidence; never infer permission to deploy, send live messages or change production.
+Memory makes an agent a colleague instead of a stranger every morning. Wrong memory makes it a liability. Design both.
+
+## Use when
+- Agents should remember preferences, past interactions or how things are done.
+- Agents repeat outdated facts or mix data between customers.
+
+## Memory types
+| Type | Example | Store | Authority |
+|---|---|---|---|
+| Working | current task state | run context | ephemeral |
+| Episodic | "on 3 Dec customer asked about yoga" | event/run log references | evidence |
+| Semantic | "member prefers mornings" | memory store with provenance | advisory |
+| Procedural | "how to handle refund requests" | skills/context | reviewed |
+| Business facts | price, balance, booking | business system | **authoritative** |
 
 ## Procedure
-Identify identity, episodic, semantic, procedural, operational, relational and institutional information. Put operational truth in business DB; identity in agent registry; procedure in versioned skills; episodic history in access-controlled storage; compact durable facts in scoped memory. Check actual Hermes profile behavior before depending on MEMORY.md, USER.md or session search. For candidates include evidence, timestamps, tenant/agent, category, confidence, expiration, supersedes and visibility. Retrieve only relevant permitted items, check freshness and prefer business system for mutable facts. Deduplicate, quarantine contradictions, honor correction/deletion, redact secrets and minimize personal data. Back up approved state and test restart/recovery.
+1. **Decide what never goes in memory**: business facts, secrets, credentials, sensitive personal data beyond purpose.
+2. **Record schema**: id, scope (agent/tenant/subject), claim, evidence reference, observed_at, confidence, source, version, status (candidate/active/superseded/expired), expiry, owner.
+3. **Write path**: memory writes are candidates; low-risk private notes may auto-activate by policy; shared or institutional memory needs review ([anbos-learning](../anbos-learning/SKILL.md)).
+4. **Read path**: retrieve by scope first (tenant + agent + subject), then relevance; check freshness and current authority; re-fetch any fact the business system owns.
+5. **Contradictions**: new evidence supersedes old with a link; conflicting unverified claims are quarantined, never merged silently.
+6. **Shared memory**: explicit readership and owner; institutional knowledge lives in context/skills, not in one agent's notes.
+7. **Deletion and retention**: data subject deletion propagates to memory, embeddings, caches and exports; expired records are not retrieved.
+8. **Correction UI**: humans can view, correct and delete what an agent remembers about them or the business.
+9. **Restart and model change**: memory survives runtime restarts and model swaps; test it.
 
-## Deliverables
-Memory schema; retention matrix; retrieval rules; migration/export plan.
+## Anti-patterns
+Everything into one vector DB; memory overriding the system of record; no provenance; agents gossiping customer info across tenants; "memory" as a prompt that grows forever.
 
-## Verification and stop conditions
-Test restart recall, stale price corrected by source, revoked access, isolation, contradictory memory, deletion propagation, and model switch without changing agent identity. If authorization, credentials, data or execution tools are missing, report the blocker and provide a safe plan instead of claiming completion.
+## Checks
+Stale-memory scenario (current price wins); cross-tenant recall denied; deletion removes from index; restart recall works; correction supersedes.
 
-## References and composition
-Use [ANBOS specification](../../SPECIFICATION.md) and [upstream references](../../REFERENCES.md) when the full repository is available. If installed individually, locate the named companion skills through the skill registry or request the repository; do not invent their contents. Coordinate via [anbos-architect](../anbos-architect/SKILL.md).
+## Outputs
+Memory taxonomy; schema; write/read policies; retention rules; test scenarios.
+
+## Composition
+Learning promotion in [anbos-learning](../anbos-learning/SKILL.md); storage in [anbos-agent-home](../anbos-agent-home/SKILL.md); Hermes notes in [runtime](../anbos-runtime/SKILL.md).

@@ -1,0 +1,23 @@
+{
+  "id": "auto-class-reminder",
+  "version": "1.0.0",
+  "name": "Class reminder and confirmation",
+  "owner": "operations-manager",
+  "status": "shadow",
+  "trigger": { "type": "schedule_relative", "event": "booking.created", "offset": "-PT24H", "timezone": "America/Sao_Paulo" },
+  "steps": [
+    { "id": "load", "executor": "automation", "capability": "get_booking", "timeout": "PT10S", "retry": { "max": 3, "backoff": "exponential" } },
+    { "id": "draft", "executor": "agent", "agent_id": "agent-sofia", "capability": "draft_reply", "autonomy": "A3" },
+    { "id": "send", "executor": "automation", "capability": "send_message", "idempotency": "booking_id+step", "guardrails": { "quiet_hours": "22:00-08:00", "consent_required": true } },
+    { "id": "await_reply", "executor": "automation", "wait": { "event": "message.received", "timeout": "PT12H" } }
+  ],
+  "exceptions": [
+    { "when": "booking.canceled", "action": "stop" },
+    { "when": "no_consent", "action": "skip_and_log" },
+    { "when": "delivery_unknown", "action": "reconcile_before_retry" },
+    { "when": "customer_requests_change", "action": "create_work_item", "assignee": "agent-sofia" }
+  ],
+  "kill_switch": "automation.auto-class-reminder.enabled",
+  "metrics": ["runs", "confirm_rate", "no_show_rate", "exception_rate", "cost_per_run"],
+  "sla": "PT1H"
+}

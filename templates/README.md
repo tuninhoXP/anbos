@@ -8,3 +8,4 @@ Copy the JSON examples and adapt them to your application; identifiers and data 
 - [Work item](work-item.json)
 - [Learning candidate](learning-candidate.json)
 - [Approval](approval.json)
+- [Automation](automation.json)

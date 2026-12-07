@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+- All subskills rewritten with concrete procedures, contracts, anti-patterns, checks and outputs.
+- New `anbos-automation` skill: full operation map, rule vs agent vs human decision, exception design, readiness score, rollout; `templates/automation.json`.
+- Meta-skill: "systems of the future" vision, `full-operation` and `automation` routes, 8-step roadmap to a 100% digital operation.
+
 ## 0.2.0
 - Meta-skill: non-negotiable invariants, when-not-to-use, task classes, quick decisions and output template.
 - New `anbos-research` skill (Design Science Research) and `paper/` skeleton.

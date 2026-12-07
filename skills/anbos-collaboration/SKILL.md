@@ -1,22 +1,36 @@
 ---
 name: anbos-collaboration
-description: "Coordinate humans and named agents through durable tasks, handoffs and delegations."
+description: "Coordinate humans and named agents through durable tasks, assignment, delegation, handoffs, approvals, escalation and shared visibility. Use when work flows between people, agents and automations, or when multi-agent coordination is needed."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 # anbos-collaboration
 
-## Entry conditions
-Coordinate humans and named agents through durable tasks, handoffs and delegations. Begin with repository rules, current scope and available evidence; never infer permission to deploy, send live messages or change production.
+A future organization is a team of people, agents and automations. Collaboration is visible work with clear owners, not agents chatting in the dark.
+
+## Use when
+- Work moves between roles (sales → finance → operations) or between agent and human.
+- Several agents must cooperate, or a human must supervise agent work.
 
 ## Procedure
-Define task owner, assignee principal, input references, expected output, authority and deadline. Use durable task service, not free-form chat as the sole state. Delegate only to an allowed principal; delegated work never inherits more authority than permitted. Cap task chain depth, concurrency and compute; prevent loops by correlation/causation and visited assignment tracking. Human takeover, pause and cancellation win over pending agent work. Store shared decisions and evidence in system; keep conversational memory supplementary. Use explicit completion, rejection and escalation.
+1. **One shared work surface**: every unit of work is a work item in the business system (see [anbos-events](../anbos-events/SKILL.md)) visible to humans in a queue/board, regardless of who does it.
+2. **Assignment rules**: by role, skill, load, priority, SLA and autonomy; humans can reassign anything; agents only within their delegation rights.
+3. **Delegation**: delegator, delegate, scope, deadline, expected output, depth limit (e.g. 2), budget. A delegate never receives more authority than the delegator.
+4. **Handoff packet**: summary, current state, what was tried, open questions, links to records and conversation, next recommended action. Required on every transfer.
+5. **Escalation**: triggers (low confidence, policy match, customer anger, high value, repeated failure, deadline risk) route to a named human with a response SLA; agent pauses that item.
+6. **Approvals inside work**: `waiting_approval` state with the approval object; approver sees exactly what will happen.
+7. **Multi-agent patterns**: prefer orchestrator → specialists with explicit work items over free agent-to-agent chat; shared state lives in the business system; no loops (cap depth, steps, tokens, time).
+8. **Comments and mentions**: humans and agents comment on work items; mentions create notifications/work, not hidden prompts.
+9. **SLAs and visibility**: dashboards for queue age, stuck items, escalations, per-assignee load including agents.
 
-## Deliverables
-Task/delegation model; handoff procedure; responsibility matrix; collaboration scenario.
+## Anti-patterns
+Agents delegating endlessly to each other; work only inside chat logs; escalation to "someone"; handoffs without context; humans unable to see what agents are doing.
 
-## Verification and stop conditions
-Test duplicate assignment, delegation cycle, unauthorized agent, conflicting work, human cancellation and no-response escalation. If authorization, credentials, data or execution tools are missing, report the blocker and provide a safe plan instead of claiming completion.
+## Checks
+Delegation depth and budget enforced; escalation reaches a named human; reassigning a leased item fences the old worker; human can view any agent's open work.
 
-## References and composition
-Use [ANBOS specification](../../SPECIFICATION.md) and [upstream references](../../REFERENCES.md) when the full repository is available. If installed individually, locate the named companion skills through the skill registry or request the repository; do not invent their contents. Coordinate via [anbos-architect](../anbos-architect/SKILL.md).
+## Outputs
+Work board design; assignment and escalation rules; delegation policy; handoff template; multi-agent topology.
+
+## Composition
+Roles from [anbos-workforce](../anbos-workforce/SKILL.md); automations as assignees in [anbos-automation](../anbos-automation/SKILL.md); approvals in [anbos-governance](../anbos-governance/SKILL.md).

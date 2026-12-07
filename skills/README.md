@@ -4,6 +4,7 @@
 
 | Skill | Purpose |
 |---|---|
+| [`anbos-automation`](anbos-automation/SKILL.md) | Take any business to a 100% digital, agent-native operation: map processes, choose rule vs agent vs human per step, build triggers, workflows and exception handling. |
 | [`anbos-business-core`](anbos-business-core/SKILL.md) | Model business domains, invariants and authoritative data for an agent-native application. Use when creating or refactoring domain services. |
 | [`anbos-api-first`](anbos-api-first/SKILL.md) | Design complete, typed business APIs and stable capability contracts. Use when exposing business operations to humans and agents. |
 | [`anbos-mcp`](anbos-mcp/SKILL.md) | Expose safe, semantic MCP tools for agent work. Use when designing MCP servers, tools or client connections. |

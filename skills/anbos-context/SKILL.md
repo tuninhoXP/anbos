@@ -1,22 +1,40 @@
 ---
 name: anbos-context
-description: "Design navigable ICM-inspired organizational context. Use when structuring a repository, agent home or process knowledge."
+description: "Design navigable, ICM-inspired organizational context (constitution, roles, processes, references) that agents read progressively, separate from live business data and authorization. Use when structuring company knowledge, procedures or a repository so agents understand the organization."
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 # anbos-context
 
-## Entry conditions
-Design navigable ICM-inspired organizational context. Use when structuring a repository, agent home or process knowledge. Begin with repository rules, current scope and available evidence; never infer permission to deploy, send live messages or change production.
+Agents fail more often from missing or wrong context than from weak models. Context is architecture: it is designed, versioned, owned and tested.
+
+## Use when
+- Writing down how the organization works so agents can act like an informed colleague.
+- Agents receive giant prompts, outdated docs or contradictory instructions.
 
 ## Procedure
-Read ICM Architect upstream and invoke that skill if installed and approved. If absent, inspect the referenced project and propose or discover a pinned copy. Use small root CONTEXT.md to route by task, nested context for local scope, reference material and explicit outputs. Number folders only when order matters. Reuse source documents via links; avoid duplication. Separate organizational constitution, departments, roles and workflow procedures. Do not put credentials, live balances or personal records into Git. File visibility is not access control; restrict retrieval by tenant and role. Mark assumptions and document owners.
+1. **Separate three kinds of knowledge**: *constitution* (mission, values, non-negotiable policies), *procedures* (how work is done), *facts* (live data). Only the first two go in context; facts are fetched through capabilities.
+2. **Build the tree** following [ICM Architect](https://github.com/RinDig/icm-architect): a root `CONTEXT.md` that routes to folders (`constitution/`, `workforce/<agent>/`, `workflows/NN-name/`, `references/`). Each `CONTEXT.md` is short: purpose, what is here, when to go deeper, links.
+3. **Progressive disclosure**: an agent reads the root, then only the branch for its task. Target under ~1–2k tokens per hop.
+4. **Write procedures as steps with decisions**: trigger, inputs, steps, decision points, which capability to call, when to escalate, what done looks like, examples of good and bad output.
+5. **Provenance on everything**: owner, last reviewed date, source (policy doc, meeting, law), version. Stale beyond review interval → flagged.
+6. **Language**: use the business glossary from [anbos-business-core](../anbos-business-core/SKILL.md); one term, one meaning.
+7. **Access ≠ authorization**: context can be scoped per role/tenant, but real permission is enforced by the backend. Never put credentials, tokens or private customer data in the tree.
+8. **Versioning**: context in git (or a versioned store); changes reviewed like code; agents record which context version they used per run.
+9. **Contradiction handling**: when two documents disagree, the one with higher authority (constitution > procedure > note) wins and a fix task is opened.
+10. **Test the context**: give an agent typical and edge tasks and check it finds the right branch and follows the procedure.
 
-## Deliverables
-Context map; root routing index; role and workflow context; upstream attribution.
+## Example layout
+See [sample organization](../../examples/club/CONTEXT.md): constitution, workforce/sofia, workflows/01-inbound.
 
-## Verification and stop conditions
-Walk a representative task from root to procedure without loading unrelated material; detect dangling links and conflicting rules; prove restricted context cannot be retrieved by an unauthorized role. If authorization, credentials, data or execution tools are missing, report the blocker and provide a safe plan instead of claiming completion.
+## Anti-patterns
+One 50-page system prompt; copying price lists or customer lists into docs; undocumented "tribal" exceptions; context nobody owns; instructions to agents hidden in customer-facing content.
 
-## References and composition
-Use [ANBOS specification](../../SPECIFICATION.md) and [upstream references](../../REFERENCES.md) when the full repository is available. If installed individually, locate the named companion skills through the skill registry or request the repository; do not invent their contents. Coordinate via [anbos-architect](../anbos-architect/SKILL.md).
+## Checks
+Every folder has a `CONTEXT.md`; every procedure has owner and review date; no secrets (scan); routing test passes for top tasks; no live data duplicated.
+
+## Outputs
+Context tree; routing files; procedure templates; ownership and review schedule; routing tests.
+
+## Composition
+Agent-specific context in [anbos-agent-home](../anbos-agent-home/SKILL.md); roles from [anbos-workforce](../anbos-workforce/SKILL.md); learned procedures feed back via [anbos-learning](../anbos-learning/SKILL.md).
