@@ -22,8 +22,9 @@ Events are the nervous system of a digital operation: something happens, the rig
 7. **Time-based triggers**: schedules (cron) and delayed events ("24h before class") are events too, stored durably, timezone-aware, catch-up policy after downtime defined.
 8. **Work items** (see [work item template](../../templates/work-item.json)): `queued → leased → running → succeeded | failed | waiting_approval | canceled`; lease with expiry, fencing token, bounded attempts, deadline, assignee (human/agent/automation), completion evidence.
 9. **Agent wake-up**: an event creates or updates a work item; the runtime picks it by lease; the agent receives the work item reference, not the whole world.
-10. **Infrastructure**: start with database outbox + worker table (Postgres `SKIP LOCKED`, or a Durable Object/queue in serverless); add a broker or workflow engine only when throughput or fan-out demand it.
-11. **Event catalog**: documented list of types, schemas, producers, consumers and owners; schema evolution additive.
+10. **Offline-first clients** (field apps, PWAs, mobile): the device keeps its own outbox (IndexedDB/SQLite); each action is an event with a client UUID, client timestamp and device info; sync sends in order and stops at the first event waiting for a dependency (e.g. photo not uploaded); the server stores an append-only log, is idempotent by UUID and ownership, measures clock skew and flags divergent timestamps; snapshots never overwrite pending local events.
+11. **Infrastructure**: start with database outbox + worker table (Postgres `SKIP LOCKED`, or a Durable Object/queue in serverless); add a broker or workflow engine only when throughput or fan-out demand it.
+12. **Event catalog**: documented list of types, schemas, producers, consumers and owners; schema evolution additive.
 
 ## Anti-patterns
 Fire-and-forget HTTP calls between services; doing heavy work inside the webhook request; events carrying full personal data; infinite retries; cron scripts with no record of runs; agents polling everything.

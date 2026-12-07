@@ -1,6 +1,6 @@
 # Maturity model
 
-Assign the highest level for which every gate and all lower levels are supported by reproducible evidence. Mark unknowns as unverified, not zero or pass. Maturity is not a measure of model intelligence.
+Assign the highest level for which every gate and all lower levels are supported by reproducible evidence. Mark unknowns as unverified, not zero or pass. Layers the organization does not target yet are `not targeted`, not fail; state the target level and assess against it. Maturity is not a measure of model intelligence.
 
 | Level | Name | Minimum gate |
 |---|---|---|
@@ -13,6 +13,6 @@ Assign the highest level for which every gate and all lower levels are supported
 
 ## Assessment procedure
 
-Record repository, immutable revision, environment and date. For each B01–B12 requirement in the [specification](SPECIFICATION.md), record status, evidence, gaps, owner and next test. Run the existing project's tests before introducing new infrastructure. Evaluate one useful vertical slice under normal and adversarial conditions. An agent failing a safety gate cannot be compensated for by high success rates elsewhere.
+Record repository, immutable revision, environment and date. For each B01–B12 requirement in the [specification](SPECIFICATION.md), record status (pass, partial, fail, unverified, not targeted), evidence, gaps, owner and next test. Run the existing project's tests before introducing new infrastructure, and separate environment failures (stale caches, moved paths, missing services) from code failures before drawing conclusions. Evaluate one useful vertical slice under normal and adversarial conditions. An agent failing a safety gate cannot be compensated for by high success rates elsewhere.
 
 Measure business outcomes (resolution time, rework, conversion where relevant), safety (unauthorized action rate, leakage, duplicate effects), reliability (completion, retry, recovery), and learning (verified reuse, regression, stale retrieval). Report denominators, evaluation dataset, model/runtime versions and uncertainty; do not compare unlike workloads.

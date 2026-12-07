@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.3.0
+- Field test on a real multi-tenant Laravel field-operations app (private report): added `not targeted` maturity status and target level, dev-MCP vs business-MCP distinction, extracting logic from UI components, offline-first client outbox pattern, environment-vs-code test failures, field operations automation row.
 - `anbos-context` works standalone with a built-in ICM core and delegates to ICM Architect when installed; README documents companion installation; meta-skill detects missing companions.
 - All subskills rewritten with concrete procedures, contracts, anti-patterns, checks and outputs.
 - New `anbos-automation` skill: full operation map, rule vs agent vs human decision, exception design, readiness score, rollout; `templates/automation.json`.

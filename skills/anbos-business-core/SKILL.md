@@ -28,6 +28,9 @@ Existing code and tests, data model, list of business processes, known incidents
 9. **Represent uncertainty**: unknown is a value (`null` capacity ≠ zero; `delivery_unknown` ≠ failed). Agents must never turn missing data into a promise.
 10. **Test the core without any LLM**: unit tests for invariants, property tests for money and capacity, integration tests for transactions.
 
+## Frameworks with logic in UI components
+In Livewire, Inertia, server actions, Rails/Django views or fat controllers, rules often live in components. Extract incrementally: for each mutation called from a component, create an action/service class (`ReserveClass::handle($actor, ...)`) with authorization, validation, transaction, audit and event; make the component call it; add a test at the action level; then let API, MCP and jobs call the same action. Do it per capability touched, not as a big rewrite.
+
 ## Contract sketch
 ```
 reserve_class(actor, tenant_id, class_id, member_id, idempotency_key) ->

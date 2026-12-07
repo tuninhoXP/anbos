@@ -12,6 +12,9 @@ MCP is how agents of the future will "see" a business. Good tools are few, seman
 - Building or reviewing an MCP server for a business application.
 - An agent has too many tools, raw tools, or tools that return huge payloads.
 
+## Development MCP vs business MCP
+An MCP server for coding (e.g. Laravel Boost, database inspectors) serves developers and may read schemas or run queries; it never counts as a business capability and must not be exposed to operational agents. Business MCP exposes domain capabilities with principal-scoped authorization. Audit them separately.
+
 ## Procedure
 1. **Start from tasks, not tables.** List the 5–15 jobs the agent role actually does; design tools around them (`find_available_classes`, `draft_reply`, `reserve_class`), each mapped to one application service.
 2. **Tool contract**: verb_noun name, description that says when to use and when not to, strict input schema (enums, formats, max lengths), structured output schema, annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).

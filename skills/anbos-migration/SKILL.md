@@ -14,7 +14,7 @@ Most future systems start as today's mess: a legacy app, spreadsheets, a WhatsAp
 
 ## Procedure
 1. **Discover the operation**: interview owners, list processes end to end (lead → sale → delivery → billing → support), volumes, who does them, tools used, pain, errors, money at stake.
-2. **Audit the software**: stack, data model, tests, deployment, auth, APIs, integrations; mark findings verified/partial/unknown with file references. Run existing tests first.
+2. **Audit the software**: stack, data model, tests, deployment, auth, APIs, integrations; mark findings verified/partial/unknown with file references. Run existing tests first and separate environment failures (stale caches, moved paths) from code failures. Mark layers the business does not need yet as `not targeted` and agree on a target level.
 3. **Assess maturity** with B01–B12 and L0–L5 ([maturity](../../MATURITY.md)).
 4. **Prioritize** processes by value × volume × feasibility ÷ risk. Pick the first slice: frequent, rule-based, reversible, measurable (e.g. answering schedule questions, confirming bookings, chasing overdue invoices).
 5. **Strangler approach**: wrap legacy behind application services/APIs; move one capability at a time; keep legacy as source of truth until the new path is proven; never dual-write without reconciliation.

@@ -28,7 +28,7 @@ Do not use for: a single prompt, a chatbot without business state, model trainin
 
 ## Procedure
 1. **Classify** the task: `full-operation` · `automation` · `audit` · `greenfield` · `vertical-slice` · `runtime` · `learning` · `incident` · `research`. State constraints and the current source of truth.
-2. **Ground** in reality: read repository instructions, revision, code and tests. No production data or secrets. Mark each finding `verified`, `partial` or `unknown`.
+2. **Ground** in reality: read repository instructions, revision, code and tests. No production data or secrets. Mark each finding `verified`, `partial` or `unknown`. Run the tests; if they fail, first separate environment causes (stale caches, moved paths, missing services) from code defects. Respect the project's own rules (e.g. no new dependencies or docs without approval).
 3. **Route**: load only the subskills the table below names for that class. Read each full SKILL.md; if installed alone, find it by exact name in the skill registry. A missing companion is a blocker for its details, never a licence to invent them.
 4. **Design one bounded vertical slice**: named principal, accountable human owner, autonomy level (A0–A4), risk class; then service → capability → event → work item → channel → context → memory → verification, only as needed.
 5. **Execute and verify** authorized local work. Run the project's tests before and after. Reflect and stage learning candidates, never auto-promote.
@@ -78,7 +78,7 @@ Never install a companion without the user's approval. [Hermes Agent](https://gi
 ```
 Task class / scope / revision
 Findings (verified | partial | unknown) with file:line evidence
-Maturity: B01–B12 status table and level, with gaps
+Maturity: B01–B12 status (pass | partial | fail | unverified | not targeted), current and target level, gaps
 Slice design: principal, owner, autonomy, risk, capability/event/task/context/memory
 Plan or diff
 Verification actually run (commands, results) and what was not run

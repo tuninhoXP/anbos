@@ -19,6 +19,7 @@ Goal: the whole operation runs digitally. Rules run as code, judgment and langua
 | Acquisition | lead capture from all channels, qualification, instant reply, follow-up sequences, scheduling |
 | Sales | quotes, proposals, contracts, e-signature, checkout/payment links, CRM updates |
 | Delivery / operations | booking, scheduling, capacity, inventory, purchase orders, supplier messages, field tasks |
+| Field operations | route and visit generation, check-in/out with geofence and photo, missed-visit alerts, stock-out alerts to clients, time-sheet closing with exceptions |
 | Customer service | FAQ answers, status queries, changes/cancellations, complaints triage, NPS/reviews |
 | Finance | invoicing, fiscal documents, payment reminders, reconciliation, payables approval, cash reports |
 | People | onboarding/offboarding, shifts, time off, internal requests |
