@@ -1,0 +1,3 @@
+# Contributing
+
+Open an issue describing a real process, constraint, failure or missing requirement. For proposals, include motivation, alternatives, changes to contracts, migration, privacy and rollback. Separate normative changes from illustrative examples. Keep skills focused; use progressive disclosure and cross-links rather than copying the whole specification. New skills need clear triggers, inputs, procedure, outputs, checks and failure behavior. Run `python3 scripts/validate.py` before submitting. Runtime integrations need pinned versions and actual evidence. Use synthetic data only; do not publish customer repositories, credentials or private operational context. Contributions are under the repository license. No claims of upstream endorsement.

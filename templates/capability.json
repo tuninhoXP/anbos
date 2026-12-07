@@ -1,0 +1,42 @@
+{
+  "name": "draft_reply",
+  "version": 1,
+  "scopes": [
+    "messages.draft"
+  ],
+  "risk": "low",
+  "side_effect": "creates draft only",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "conversation_id": {
+        "type": "string"
+      },
+      "body": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "idempotency_key": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "conversation_id",
+      "body",
+      "idempotency_key"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "draft_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "draft_id"
+    ]
+  },
+  "idempotency": "same tenant, principal, key and normalized body returns prior result"
+}

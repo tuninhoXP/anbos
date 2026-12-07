@@ -1,0 +1,13 @@
+# Upstream references and attribution
+
+ANBOS is an independent synthesis, not a fork or endorsement. The following primary sources informed this draft (reviewed 2026-12-06). Verify their current versions and licenses when adopting code; this repository does not bundle upstream code or skills.
+
+- Jake Van Clief and McDermott, [Interpretable Context Methodology: Folder Structure as Agent Architecture](https://arxiv.org/abs/2603.16021). See [ICM](https://github.com/RinDig/Interpretable-Context-Methodology) and [ICM Architect](https://github.com/RinDig/icm-architect) for workspace design, hierarchical context and ordered pipelines.
+- Nous Research, [Hermes Agent](https://github.com/NousResearch/hermes-agent) and [official documentation](https://hermes-agent.nousresearch.com/docs): persistent memory, session recall, skills and learning loop.
+- Nightly Labs, [OpenBot](https://github.com/nightly-labs/openbot), [provider architecture](https://github.com/nightly-labs/openbot/blob/main/docs/architecture/providers.md), [self-hosting](https://github.com/nightly-labs/openbot/blob/main/docs/self-hosted-server.md), [automation](https://github.com/nightly-labs/openbot/blob/main/docs/automation.md), [webhooks](https://github.com/nightly-labs/openbot/blob/main/docs/webhooks.md). Hermes can be installed separately and used as an OpenBot provider; persistent profiles must be checked in the deployed version.
+- Vercel Labs, [Skills CLI](https://github.com/vercel-labs/skills), [find-skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills), [skills.sh](https://skills.sh): discover and install skills under local policy.
+- [Agent Skills specification](https://agentskills.io/specification), [Model Context Protocol](https://modelcontextprotocol.io/), [OpenAPI](https://spec.openapis.org/oas/latest.html).
+- [CloudEvents](https://cloudevents.io/), [OWASP GenAI Security Project](https://genai.owasp.org/), [Cloudflare Workers](https://developers.cloudflare.com/workers/).
+- Messaging adapter candidates: [WhatsApp Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api/), [Instagram Platform](https://developers.facebook.com/docs/instagram-platform/), [Baileys](https://github.com/WhiskeySockets/Baileys), [instagrapi](https://github.com/subzeroid/instagrapi). Unofficial providers are optional and carry account/compatibility risks.
+
+ANBOS adds business-state authority, named workforce, durable work, organizational learning governance, provider-neutral communication and evidence-based maturity gates to the above ideas. These additions are proposed methodology, not claims about upstream implementations.

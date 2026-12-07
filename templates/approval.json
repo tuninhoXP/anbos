@@ -1,0 +1,12 @@
+{
+  "id": "approval-demo-001",
+  "tenant_id": "demo-club",
+  "requester": "agent-sofia",
+  "approver": "human-manager",
+  "action": "send_approved_draft",
+  "parameters_ref": "immutable-draft-demo-001",
+  "parameters_digest": "<computed-server-side>",
+  "expires_at": "2026-12-06T12:15:00Z",
+  "nonce": "<server-generated-single-use>",
+  "state": "pending"
+}

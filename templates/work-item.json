@@ -1,0 +1,15 @@
+{
+  "id": "task-demo-001",
+  "tenant_id": "demo-club",
+  "assignee": "agent-sofia",
+  "state": "queued",
+  "input_refs": [
+    "conversation/demo-001"
+  ],
+  "expected_output": "draft_id and evidence refs",
+  "correlation_id": "corr-demo-001",
+  "attempt": 0,
+  "max_attempts": 3,
+  "lease": null,
+  "deadline": "2026-12-06T12:10:00Z"
+}

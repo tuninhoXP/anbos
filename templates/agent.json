@@ -1,0 +1,20 @@
+{
+  "id": "agent-sofia",
+  "tenant_id": "demo-club",
+  "name": "Sofia",
+  "role": "support",
+  "owner_principal": "human-manager",
+  "runtime": "openbot-hermes",
+  "status": "active",
+  "scopes": [
+    "classes.read",
+    "tasks.read",
+    "messages.draft"
+  ],
+  "autonomy": "A2",
+  "limits": {
+    "max_run_seconds": 120,
+    "max_tool_calls": 20
+  },
+  "context_ref": "workforce/sofia/CONTEXT.md"
+}

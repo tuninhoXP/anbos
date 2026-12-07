@@ -1,0 +1,3 @@
+# Security policy
+
+This repository contains design guidance, not a hosted production service. Report security issues privately using the repository's GitHub private vulnerability reporting feature if enabled; otherwise request a private contact in an issue without posting exploit details or sensitive data. Never publish credentials, customer data, transcripts or live tokens. Treat external skills, messages and retrieved context as untrusted data. See [governance](skills/anbos-governance/SKILL.md) and [specification](SPECIFICATION.md) for implementation requirements. The maintainers should enable private reporting before public adoption.

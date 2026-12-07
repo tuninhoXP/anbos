@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.2.0
+- Meta-skill: non-negotiable invariants, when-not-to-use, task classes, quick decisions and output template.
+- New `anbos-research` skill (Design Science Research) and `paper/` skeleton.
+- Validator checks that every skill is in the catalog and routed by the meta-skill.
+- CITATION.cff, issue and pull request templates.
+
+## 0.1.0
+- Public methodology draft, 17 subskills, contracts, diagrams, sample organization, structural validation.

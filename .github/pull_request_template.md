@@ -1,0 +1,4 @@
+- [ ] `python3 scripts/validate.py` passes
+- [ ] Normative changes separated from examples
+- [ ] Synthetic data only; no secrets or private context
+- [ ] CHANGELOG updated

@@ -1,0 +1,22 @@
+{
+  "id": "lesson-demo-001",
+  "tenant_id": "demo-club",
+  "agent_id": "agent-sofia",
+  "kind": "procedure",
+  "claim": "When availability is unknown, draft a clarification rather than promise a place.",
+  "evidence_refs": [
+    "eval/demo-001"
+  ],
+  "observed_at": "2026-12-06T12:05:00Z",
+  "visibility": "private-agent",
+  "confidence": "provisional",
+  "status": "pending_review",
+  "base_version": "0.1.0",
+  "proposed_version": "0.1.1",
+  "supersedes": null,
+  "expiry": null,
+  "evaluation_refs": [
+    "unknown-capacity"
+  ],
+  "rollback_ref": "0.1.0"
+}

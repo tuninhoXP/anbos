@@ -1,0 +1,14 @@
+{
+  "id": "evt-demo-001",
+  "type": "message.received",
+  "version": 1,
+  "tenant_id": "demo-club",
+  "occurred_at": "2026-12-06T12:00:00Z",
+  "subject": "conversation/demo-001",
+  "correlation_id": "corr-demo-001",
+  "causation_id": null,
+  "data": {
+    "message_id": "msg-demo-001",
+    "connection_id": "conn-demo"
+  }
+}
