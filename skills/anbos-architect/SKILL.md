@@ -68,8 +68,11 @@ Each step ships a working slice; target metric is % of process steps running wit
 - Agent learned something → candidate with evidence, scope, expiry → regression check → reviewed promotion with rollback.
 - Unsure which level the system is at → assess B01–B12 against [maturity](../../MATURITY.md); unknown is `unverified`, not pass.
 
-## ICM, Hermes and find-skills
-[ICM Architect](https://github.com/RinDig/icm-architect) is the context methodology: small `CONTEXT.md` routing files, no copies of live records. [Hermes Agent](https://github.com/NousResearch/hermes-agent) is the reference memory/learning implementation and [OpenBot](https://github.com/nightly-labs/openbot) a reference runtime; verify installed versions and isolation before relying on them. On a genuine gap run approved [find-skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) discovery with a sanitized query, never with private records.
+## Companion skills
+At the start, check which companions are installed (skill registry or skills folders) and say which are missing, once, without blocking:
+- **icm-architect** ([ICM Architect](https://github.com/RinDig/icm-architect)): if present, [anbos-context](../anbos-context/SKILL.md) delegates workspace building to it; if absent, anbos-context applies its built-in ICM core.
+- **find-skills** ([Vercel Skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills)): used by [anbos-skill-discovery](../anbos-skill-discovery/SKILL.md) on a genuine gap, with a sanitized query, never with private records.
+Never install a companion without the user's approval. [Hermes Agent](https://github.com/NousResearch/hermes-agent) and [OpenBot](https://github.com/nightly-labs/openbot) are reference runtimes, not skills; verify versions and isolation before relying on them.
 
 ## Output template
 ```

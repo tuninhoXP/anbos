@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.3.0
+- `anbos-context` works standalone with a built-in ICM core and delegates to ICM Architect when installed; README documents companion installation; meta-skill detects missing companions.
 - All subskills rewritten with concrete procedures, contracts, anti-patterns, checks and outputs.
 - New `anbos-automation` skill: full operation map, rule vs agent vs human decision, exception design, readiness score, rollout; `templates/automation.json`.
 - Meta-skill: "systems of the future" vision, `full-operation` and `automation` routes, 8-step roadmap to a 100% digital operation.

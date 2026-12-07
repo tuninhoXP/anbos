@@ -35,6 +35,22 @@ Prompt example:
 
 > Use anbos-architect to audit this repository and design the smallest agent-native vertical slice. Use ICM Architect for the context workspace, Hermes-inspired memory and learning, and an approved skill-discovery mechanism. Preserve the existing stack and give evidence, tests, and a rollback plan before any production change.
 
+### Companion skills
+ANBOS works on its own: [anbos-context](skills/anbos-context/SKILL.md) carries the core of the Interpretable Context Methodology. For the full ICM toolkit (forms, templates, walk test, link-check scripts), also install [ICM Architect](https://github.com/RinDig/icm-architect) (MIT). Keep the folder named `icm-architect` and place it next to the ANBOS skills:
+
+| Agent | Skills folder |
+|---|---|
+| Claude Code | `~/.claude/skills/` or `.claude/skills/` in a project |
+| Codex, Gemini CLI | `~/.agents/skills/` |
+| Hermes Agent | `~/.hermes/skills/` |
+| Claude apps | zip the folder and upload it under Customize → Skills |
+
+```sh
+git clone https://github.com/RinDig/icm-architect ~/.claude/skills/icm-architect
+```
+
+When it is installed, ANBOS uses it automatically for context work; when it is missing, ANBOS says so once and continues.
+
 ## Learning loop
 ![Observe, recall, discover, plan, act, verify, reflect, persist](assets/learning-loop.svg)
 
